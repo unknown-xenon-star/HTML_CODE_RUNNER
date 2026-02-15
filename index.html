@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimal CodePen Clone</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <style>
+    body { margin: 0; }
+    .editor { border: 1px solid #ddd; }
+    .CodeMirror { height: 180px; }
+    iframe { width: 100%; height: 40vh; border: 1px solid #ddd; }
+  </style>
+</head>
+<body class="w3-light-grey">
+  <div class="w3-container w3-padding">
+    <h3>Minimal CodePen Clone</h3>
+    <div class="w3-row-padding">
+      <div class="w3-third">
+        <p><b>HTML</b></p>
+        <textarea id="html" class="editor"><h1>Hello</h1><p>Edit me</p></textarea>
+      </div>
+      <div class="w3-third">
+        <p><b>CSS</b></p>
+        <textarea id="css" class="editor">h1 { color: steelblue; }</textarea>
+      </div>
+      <div class="w3-third">
+        <p><b>JS</b></p>
+        <textarea id="js" class="editor">console.log('ready');</textarea>
+      </div>
+    </div>
+    <p><b>Preview</b></p>
+    <iframe id="preview" sandbox="allow-scripts"></iframe>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+  <script>
+    const html = CodeMirror.fromTextArea(document.getElementById('html'), { mode: 'htmlmixed', lineNumbers: true });
+    const css = CodeMirror.fromTextArea(document.getElementById('css'), { mode: 'css', lineNumbers: true });
+    const js = CodeMirror.fromTextArea(document.getElementById('js'), { mode: 'javascript', lineNumbers: true });
+    const preview = document.getElementById('preview');
+
+    function run() {
+      preview.srcdoc = `<!doctype html><html><head><style>${css.getValue()}</style></head><body>${html.getValue()}<script>${js.getValue()}<\/script></body></html>`;
+    }
+
+    [html, css, js].forEach(e => e.on('change', run));
+    run();
+  </script>
+</body>
+</html>
